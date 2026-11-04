@@ -67,7 +67,7 @@
 .workGrid { display: grid; grid-template-columns: repeat(var(--archive-columns, 2), minmax(0, 1fr)); gap: 12px; }
 .showreelCard {
   position: relative;
-  grid-column: 1 / -1;
+  min-width: 0;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 12px;
