@@ -65,6 +65,36 @@
 .archiveControls input::-moz-range-thumb { width: 8px; height: 8px; border: 0; border-radius: 50%; background: rgba(31, 26, 29, .55); }
 .archiveControls input:focus-visible { outline: 1px solid var(--accent); outline-offset: 5px; }
 .workGrid { display: grid; grid-template-columns: repeat(var(--archive-columns, 2), minmax(0, 1fr)); gap: 12px; }
+.showreelCard {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #17171b;
+}
+.showreelVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.showreelLabel {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(19, 17, 18, .46);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1;
+  pointer-events: none;
+}
 .workCard { display: block; min-width: 0; overflow: hidden; border-radius: 12px; background: rgba(31, 26, 29, .03); }
 .workImage { position: relative; width: 100%; overflow: hidden; aspect-ratio: 16 / 9; }
 .workImage > img { object-fit: cover; transition: transform 500ms ease; }
@@ -204,6 +234,7 @@
   .archiveToolbar { padding: 14px 0; }
   .archiveControls { display: none; }
   .workGrid { grid-template-columns: 1fr; }
+  .showreelLabel { top: 12px; left: 12px; padding: 7px 10px; }
   .aboutContent { grid-template-columns: 1fr; gap: 32px; }
   .about { padding-bottom: 20px; }
   .about p { font-size: 12px; }

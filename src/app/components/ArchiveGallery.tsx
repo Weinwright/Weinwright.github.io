@@ -71,6 +71,19 @@ export default function ArchiveGallery() {
         </div>
       </div>
       <div className={styles.workGrid} style={gridStyle}>
+        <article className={styles.showreelCard}>
+          <video
+            className={styles.showreelVideo}
+            controls
+            playsInline
+            preload="metadata"
+            poster="/media/posters/showreel.png"
+            aria-label="Ekaterina Pushkina showreel"
+          >
+            <source src="/media/showreel-ekaterina-pushkina.mp4" type="video/mp4" />
+          </video>
+          <span className={styles.showreelLabel}>SHOWREEL</span>
+        </article>
         {archiveItems.map((item) => {
           const media = (
             <div className={styles.workImage}>
