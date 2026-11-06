@@ -4,11 +4,11 @@ import { createPageMetadata } from "../seo";
 import styles from "./page.module.css";
 
 export const metadata = createPageMetadata({
-  title: "Seattle Startup Summit 2025 — Event Identity",
+  title: "Seattle Startup Summit — Event Identity",
   description: "A flexible identity for Seattle’s inaugural AI developer-tools summit.",
   path: "/seattle-startup-summit/",
   image: "/media/covers/seattle.png",
-  imageAlt: "Seattle Startup Summit 2025 event identity",
+  imageAlt: "Seattle Startup Summit event identity",
 });
 
 function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
@@ -32,7 +32,7 @@ export default function SeattleStartupSummit() {
 
       <section className={styles.hero}>
         <p className={styles.eyebrow}>Event Identity</p>
-        <h1>Seattle Startup Summit 2025</h1>
+        <h1>Seattle Startup Summit</h1>
         <p className={styles.heroLead}>A flexible identity for Seattle’s inaugural AI developer-tools summit.</p>
 
         <div className={styles.videoStage}>
@@ -139,7 +139,7 @@ export default function SeattleStartupSummit() {
       </section>
 
       <footer className={styles.footer}>
-        <div><span>Event Identity</span><strong>Seattle Startup Summit 2025</strong></div>
+        <div><span>Event Identity</span><strong>Seattle Startup Summit</strong></div>
         <Link href="/">Selected work</Link>
         <a href="#top">Back to top <span className="iconGlyph">↑</span></a>
       </footer>
