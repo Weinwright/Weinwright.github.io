@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ArchiveGallery from "./components/ArchiveGallery";
+import ContactPrompt from "./components/ContactPrompt";
 import MoooveWordmark from "./components/MoooveWordmark";
 import { DEFAULT_SOCIAL_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, createPageMetadata } from "./seo";
 import styles from "./page.module.css";
@@ -98,6 +99,7 @@ export default function Home() {
       </section>
 
       <footer className={styles.footer}><span>Ekaterina Pushkina</span><a href="#top">Back to top <span className="iconGlyph">↑</span></a></footer>
+      <ContactPrompt />
     </main>
   );
 }
