@@ -30,7 +30,7 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
   align-items: end;
   gap: 60px;
-  padding: 48px 0 44px;
+  padding: 32px 0 24px;
 }
 .kicker, .sectionLabel, .footer > span {
   color: var(--accent);
@@ -47,7 +47,7 @@
 }
 
 .section { padding: 96px 0; scroll-margin-top: 24px; }
-.selectedWork { padding-top: 40px; }
+.selectedWork { padding-top: 16px; }
 .sectionLabel { margin-bottom: 42px; }
 .archiveToolbar {
   display: flex;
@@ -64,7 +64,12 @@
 .archiveControls input::-moz-range-track { height: 1px; border: 0; border-radius: 1px; background: rgba(31, 26, 29, .18); }
 .archiveControls input::-moz-range-thumb { width: 8px; height: 8px; border: 0; border-radius: 50%; background: rgba(31, 26, 29, .55); }
 .archiveControls input:focus-visible { outline: 1px solid var(--accent); outline-offset: 5px; }
-.workGrid { display: grid; grid-template-columns: repeat(var(--archive-columns, 2), minmax(0, 1fr)); gap: 12px; }
+.workGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--archive-columns, 2), minmax(0, 1fr));
+  align-items: start;
+  gap: 32px 16px;
+}
 .showreelCard {
   position: relative;
   min-width: 0;
@@ -78,25 +83,43 @@
   height: 100%;
   object-fit: cover;
 }
-.showreelLabel {
-  position: absolute;
-  z-index: 2;
-  top: 16px;
-  left: 16px;
-  padding: 8px 11px;
-  border: 1px solid rgba(255, 255, 255, .32);
-  border-radius: 999px;
-  color: #fff;
-  background: rgba(19, 17, 18, .46);
-  backdrop-filter: blur(8px);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 300;
-  line-height: 1;
-  pointer-events: none;
+.workCard { display: block; min-width: 0; container-type: inline-size; }
+.workCard:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+.cardCaption {
+  display: grid;
+  gap: 4px;
+  align-items: baseline;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
-.workCard { display: block; min-width: 0; overflow: hidden; border-radius: 12px; background: rgba(31, 26, 29, .03); }
-.workImage { position: relative; width: 100%; overflow: hidden; aspect-ratio: 16 / 9; }
+.cardCaption h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.cardCaption p {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .875rem;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+a.workCard:hover .cardCaption h3,
+a.workCard:focus-visible .cardCaption h3 { color: var(--accent); }
+@container (min-width: 34rem) {
+  .cardCaption {
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+    column-gap: 20px;
+  }
+  .cardCaption p { text-align: end; }
+}
+.workImage { border-radius: 12px; position: relative; width: 100%; overflow: hidden; aspect-ratio: 16 / 9; }
 .workImage > img { object-fit: cover; transition: transform 500ms ease; }
 .cardVideo {
   position: absolute;
@@ -159,16 +182,65 @@
   from { transform: translate3d(-3%, -2%, 0) scale(.96); }
   to { transform: translate3d(6%, 5%, 0) scale(1.12); }
 }
-.privateWorkLink {
-  display: inline-block;
-  margin-top: 24px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 300;
-  line-height: 1.4;
-  transition: color 160ms ease;
+.contactPrompt {
+  position: fixed;
+  z-index: 10;
+  inset-inline-end: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  max-width: calc(100% - 2rem);
 }
-.privateWorkLink:hover { color: var(--accent); }
+.contactPrompt summary,
+.contactPromptPanel {
+  border: 1px solid var(--line);
+  background: #fbfaf9;
+  box-shadow: 0 4px 20px rgba(31, 26, 29, .07);
+}
+.contactPrompt summary {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+.contactPrompt summary::-webkit-details-marker { display: none; }
+.contactPromptPanel {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 8px);
+  width: min(20rem, calc(100vw - 2rem));
+  padding: 16px;
+  border-radius: 12px;
+  font-size: .875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.contactPromptPanel p { margin: 0 28px 8px 0; }
+.contactPromptClose {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.contactPromptClose:hover { color: var(--accent); }
+.contactPromptPanel a { color: var(--accent); text-decoration: underline; }
+.contactPrompt summary:focus-visible,
+.contactPromptClose:focus-visible,
+.contactPromptPanel a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
 @media (prefers-reduced-motion: reduce) {
   .privatePreview::before,
   .privatePreview::after,
@@ -219,22 +291,21 @@
 .contact { padding-top: 24px; }
 .contactLinks { display: grid; gap: 16px; justify-items: start; }
 .contact a { width: max-content; color: var(--ink); font-size: 16px; font-weight: 300; letter-spacing: 0; line-height: 1.4; }
-.footer { display: flex; justify-content: space-between; padding: 32px 0 50px; }
+.footer { display: flex; justify-content: space-between; padding: 32px 0 76px; }
 .footer a { color: var(--muted); font-size: 12px; font-weight: 300; line-height: 1.4; }
 
 @media (max-width: 800px) {
   .header, .hero, .section, .footer { width: min(100% - 36px, 680px); }
   .header { flex-wrap: wrap; padding-top: 18px; }
   .header nav { width: 100%; gap: 24px; overflow-x: auto; padding: 14px 0; white-space: nowrap; }
-  .hero { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding: 24px 0; }
   .hero h1 { font-size: 12px; }
   .heroInteractive { display: none; }
   .section { padding: 72px 0; }
-  .selectedWork { padding-top: 36px; }
+  .selectedWork { padding-top: 12px; }
   .archiveToolbar { padding: 14px 0; }
   .archiveControls { display: none; }
-  .workGrid { grid-template-columns: 1fr; }
-  .showreelLabel { top: 12px; left: 12px; padding: 7px 10px; }
+  .workGrid { grid-template-columns: 1fr; row-gap: 28px; }
   .aboutContent { grid-template-columns: 1fr; gap: 32px; }
   .about { padding-bottom: 20px; }
   .about p { font-size: 12px; }
