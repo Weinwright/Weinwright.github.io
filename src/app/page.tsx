@@ -17,6 +17,8 @@ export const metadata = createPageMetadata({
   absoluteTitle: true,
 });
 
+const bookingUrl = "https://calendly.com/pushkina-katrine/30min";
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -56,6 +58,9 @@ export default function Home() {
           <a href="#about">About me</a>
           <a href="#contact">Contact</a>
         </nav>
+        <a className={styles.bookingButton} href={bookingUrl}>
+          Book a call
+        </a>
       </header>
 
       <section id="top" className={styles.hero}>
@@ -93,6 +98,7 @@ export default function Home() {
       <section id="contact" className={`${styles.section} ${styles.contact}`}>
         <div className={styles.sectionLabel}>Contact</div>
         <div className={styles.contactLinks}>
+          <a className={styles.bookingButton} href={bookingUrl}>Book a call</a>
           <a href="mailto:pushkina.katrine@gmail.com">pushkina.katrine@gmail.com</a>
           <a href="https://www.linkedin.com/in/ekaterina-pushkina-768b86244/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
