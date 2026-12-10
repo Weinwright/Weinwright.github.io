@@ -3,6 +3,7 @@ import Link from "next/link";
 import ArchiveGallery from "./components/ArchiveGallery";
 import ContactPrompt from "./components/ContactPrompt";
 import MoooveWordmark from "./components/MoooveWordmark";
+import ShowreelIntro from "./components/ShowreelIntro";
 import { DEFAULT_SOCIAL_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, createPageMetadata } from "./seo";
 import styles from "./page.module.css";
 
@@ -51,7 +52,9 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
-      <header className={styles.header}>
+      <ShowreelIntro />
+
+      <header id="portfolio" className={styles.header}>
         <Link href="/" className={styles.name}>Ekaterina Pushkina</Link>
         <nav aria-label="Portfolio navigation">
           <a href="#selected-work">Works</a>
@@ -63,7 +66,7 @@ export default function Home() {
         </a>
       </header>
 
-      <section id="top" className={styles.hero}>
+      <section className={styles.hero}>
         <div className={styles.heroCopy}>
           <h1>Motion designer specializing in technology storytelling, brand systems, and scalable content production.</h1>
         </div>
