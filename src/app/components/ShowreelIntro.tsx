@@ -6,57 +6,71 @@ import styles from "../page.module.css";
 export default function ShowreelIntro() {
   const [muted, setMuted] = useState(true);
   const [viewingReel, setViewingReel] = useState(false);
+  const [overlayPhase, setOverlayPhase] = useState<"hidden" | "full" | "compact">("hidden");
   const showreelRef = useRef<HTMLVideoElement>(null);
 
   return (
-    <section id="top" className={styles.showreelIntro} aria-label="Showreel">
+    <section id="top" className={styles.showreelIntro} data-overlay={overlayPhase} aria-label="Showreel">
       <video
         ref={showreelRef}
         className={viewingReel ? styles.showreelVideoFull : styles.showreelVideo}
         autoPlay
         loop
+        controls={viewingReel}
         muted={muted}
         playsInline
+        onVolumeChange={({ currentTarget }) => setMuted(currentTarget.muted)}
+        onTimeUpdate={({ currentTarget }) => {
+          const { currentTime } = currentTarget;
+          setOverlayPhase(currentTime < 1.5 ? "hidden" : currentTime < 4.5 ? "full" : "compact");
+        }}
+        onError={() => setOverlayPhase("compact")}
         poster="/media/posters/showreel.png"
         aria-label="Ekaterina Pushkina showreel"
       >
         <source src="/media/showreel-ekaterina-pushkina.mp4" type="video/mp4" />
       </video>
-      <button
-        type="button"
-        className={styles.showreelView}
-        aria-label={viewingReel ? "Return to showreel cover" : "View full showreel"}
-        onClick={() => {
-          setViewingReel(!viewingReel);
-          void showreelRef.current?.play().catch(() => {});
-        }}
-      />
+      {!viewingReel && (
+        <button
+          type="button"
+          className={styles.showreelView}
+          aria-label="View full showreel"
+          onClick={() => {
+            setViewingReel(true);
+            void showreelRef.current?.play().catch(() => {});
+          }}
+        />
+      )}
       <button
         type="button"
         className={styles.showreelSound}
+        aria-label={muted ? "Unmute" : "Mute"}
         onClick={() => {
           const video = showreelRef.current;
           if (!video) return;
 
           video.muted = !video.muted;
-          setMuted(video.muted);
+          if (!video.muted && video.volume === 0) video.volume = 1;
           if (!video.muted && video.paused) {
             void video.play().catch(() => {
               video.muted = true;
-              setMuted(true);
             });
           }
         }}
       >
-        {muted ? "Unmute" : "Mute"}
+        <span>{muted ? "Unmute" : "Mute"}</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z" />
+          {muted ? <path d="m16 9 5 6m0-6-5 6" /> : <path d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />}
+        </svg>
       </button>
       {!viewingReel && <div className={styles.showreelOverlay}>
-        <div className={styles.showreelTitle}>
+          <div className={styles.showreelTitle}>
           <span>Ekaterina Pushkina</span>
           <p>Showreel</p>
         </div>
-        <a className={styles.showreelScroll} href="#portfolio">
-          Explore portfolio
+          <a className={styles.showreelScroll} href="#portfolio" aria-label="Explore portfolio">
+            <span>Explore portfolio</span>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.5" />
           </svg>
