@@ -29,7 +29,7 @@ export default function ShowreelIntro() {
         onVolumeChange={({ currentTarget }) => setMuted(currentTarget.muted)}
         onTimeUpdate={({ currentTarget }) => {
           const { currentTime } = currentTarget;
-          setOverlayPhase(currentTime < 1.5 ? "hidden" : currentTime < 4.5 ? "full" : "compact");
+          setOverlayPhase(currentTime < 0.8 ? "hidden" : currentTime < 4.5 ? "full" : "compact");
         }}
         onError={handleVideoError}
         poster="/media/posters/showreel.png"
