@@ -1,3 +1,4 @@
+import CaseStudyNavigation from "../components/CaseStudyNavigation";
 import AgentTopology from "../components/AgentTopology";
 import HeroVideo from "../components/HeroVideo";
 import Link from "next/link";
@@ -151,6 +152,7 @@ export default function Home() {
         <div><span>Case study · 2026</span><strong>OSS4AI: Long-Form to Short-Form Motion System</strong></div>
         <p>Designed and produced by Ekaterina Pushkina.</p><a href="#top">Back to top <span className="iconGlyph">↑</span></a>
       </footer>
+      <CaseStudyNavigation currentPath="/oss4ai" />
     </main>
   );
 }

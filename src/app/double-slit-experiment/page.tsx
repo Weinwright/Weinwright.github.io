@@ -10,5 +10,5 @@ export const metadata = createPageMetadata({
 });
 
 export default function DoubleSlitExperiment() {
-  return <SimpleCaseStudy name="Animated Explainer — Double-Slit Experiment" videoId="KqCH8Yty0u8" />;
+  return <SimpleCaseStudy currentPath="/double-slit-experiment" name="Animated Explainer — Double-Slit Experiment" videoId="KqCH8Yty0u8" />;
 }

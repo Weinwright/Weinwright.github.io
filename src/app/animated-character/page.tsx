@@ -10,5 +10,5 @@ export const metadata = createPageMetadata({
 });
 
 export default function AnimatedCharacter() {
-  return <SimpleCaseStudy name="Animated Character" videoId="hbXJAy17l9Y" />;
+  return <SimpleCaseStudy currentPath="/animated-character" name="Animated Character" videoId="hbXJAy17l9Y" />;
 }

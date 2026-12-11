@@ -1,0 +1,87 @@
+.navigation {
+  width: min(100% - 40px, 1120px);
+  margin-inline: auto;
+  padding: clamp(36px, 7vw, 92px) 0;
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) minmax(0, 4fr);
+  gap: clamp(20px, 5vw, 72px);
+  align-items: start;
+  --index-line: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.navigation h2 {
+  margin: 0;
+  padding-top: 16px;
+  font: 500 0.7rem / 1.4 var(--font-mono, monospace);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.navigation ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(20px, 4vw, 56px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation li {
+  display: flex;
+  border-top: 1px solid var(--index-line);
+}
+
+.navigation li a {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.navigation a .title,
+.navigation a .arrow {
+  color: inherit;
+  font: inherit;
+  text-transform: none;
+}
+
+.navigation a .arrow {
+  opacity: 0.55;
+}
+
+.navigation a:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.navigation a[aria-current="page"] .title {
+  font-weight: 650;
+}
+
+.navigation li a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .navigation {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .navigation h2 {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 460px) {
+  .navigation ul {
+    grid-template-columns: 1fr;
+  }
+}

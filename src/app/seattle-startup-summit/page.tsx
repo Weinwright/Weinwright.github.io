@@ -1,3 +1,4 @@
+import CaseStudyNavigation from "../components/CaseStudyNavigation";
 import Image from "next/image";
 import Link from "next/link";
 import { createPageMetadata } from "../seo";
@@ -143,6 +144,7 @@ export default function SeattleStartupSummit() {
         <Link href="/">Selected work</Link>
         <a href="#top">Back to top <span className="iconGlyph">↑</span></a>
       </footer>
+      <CaseStudyNavigation currentPath="/seattle-startup-summit" />
     </main>
   );
 }

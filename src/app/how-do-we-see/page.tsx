@@ -10,5 +10,5 @@ export const metadata = createPageMetadata({
 });
 
 export default function HowDoWeSee() {
-  return <SimpleCaseStudy name="Animated Explainer — How Do We See" videoId="NkI2qc8ZUK0" />;
+  return <SimpleCaseStudy currentPath="/how-do-we-see" name="Animated Explainer — How Do We See" videoId="NkI2qc8ZUK0" />;
 }
