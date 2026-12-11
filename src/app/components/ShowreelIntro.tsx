@@ -6,8 +6,14 @@ import styles from "../page.module.css";
 export default function ShowreelIntro() {
   const [muted, setMuted] = useState(true);
   const [viewingReel, setViewingReel] = useState(false);
+  const [loadingReel, setLoadingReel] = useState(true);
   const [overlayPhase, setOverlayPhase] = useState<"hidden" | "full" | "compact">("hidden");
   const showreelRef = useRef<HTMLVideoElement>(null);
+
+  function handleVideoError() {
+    setLoadingReel(false);
+    setOverlayPhase("compact");
+  }
 
   return (
     <section id="top" className={styles.showreelIntro} data-overlay={overlayPhase} aria-label="Showreel">
@@ -19,17 +25,28 @@ export default function ShowreelIntro() {
         controls={viewingReel}
         muted={muted}
         playsInline
+        onPlaying={() => setLoadingReel(false)}
         onVolumeChange={({ currentTarget }) => setMuted(currentTarget.muted)}
         onTimeUpdate={({ currentTarget }) => {
           const { currentTime } = currentTarget;
           setOverlayPhase(currentTime < 1.5 ? "hidden" : currentTime < 4.5 ? "full" : "compact");
         }}
-        onError={() => setOverlayPhase("compact")}
+        onError={handleVideoError}
         poster="/media/posters/showreel.png"
         aria-label="Ekaterina Pushkina showreel"
       >
-        <source src="/media/showreel-ekaterina-pushkina.mp4" type="video/mp4" />
+        <source src="/media/showreel-ekaterina-pushkina.mp4" type="video/mp4" onError={handleVideoError} />
       </video>
+      {loadingReel && (
+        <div className={styles.showreelLoadingScreen}>
+          <div className={styles.showreelLoading} role="status">
+            <span className={styles.showreelLoadingEyes} aria-hidden="true">
+              <span /><span />
+            </span>
+            Just a second…
+          </div>
+        </div>
+      )}
       {!viewingReel && (
         <button
           type="button"
